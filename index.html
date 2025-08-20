@@ -1,112 +1,252 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eleven - Tráfego Estratégico</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ELEVEN – Tráfego Estratégico para Empresas que não podem errar</title>
+  <meta name="description" content="Gestamos tráfego para empresas acima de 100k/mês com estratégia, previsibilidade e foco em ROI. Processo validado, relatório em tempo real e operação premium.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Montserrat:wght@300;400;500;600;700&family=Noto+Serif+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    *{margin:0;padding:0;box-sizing:border-box;font-family:'Helvetica Neue',Arial,sans-serif;}
-    body{background:#0a0a0a;color:#fff;line-height:1.6;overflow-x:hidden;}
-    a{text-decoration:none;color:inherit;}
+    :root{
+      --bg:#0b0b0b;           /* preto profundo */
+      --ink:#ffffff;          /* texto principal */
+      --muted:#d2d2d2;        /* texto secundário */
+      --gold:#b99968;         /* dourado da marca */
+      --gold-bright:#d4af37;  /* variação viva */
+      --card:#121212;         /* blocos */
+      --max:1240px;           /* largura máx */
+      --radius:22px;          /* cantos */
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; background:var(--bg); color:var(--ink); font-family:Montserrat, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif; line-height:1.7; letter-spacing:.2px}
 
-    /* Hero */
-    .hero{
-      position:relative;
-      height:100vh;
-      background:url('https://i.ibb.co/7JWTchDY/freepik-ezequiel2-highquality-professional-photo-of-an-exc-44741.png') no-repeat center/cover;
-      background-attachment:fixed;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-      align-items:center;
-      text-align:center;
-      padding:20px;
+    /* textura sutil de luxo */
+    body::before{content:""; position:fixed; inset:0; pointer-events:none; opacity:.07; mix-blend-mode:screen; z-index:0;
+      background:radial-gradient(1500px 900px at 10% 8%, rgba(255,255,255,.06), transparent 55%),
+                 radial-gradient(1100px 700px at 80% 20%, rgba(255,255,255,.05), transparent 55%),
+                 radial-gradient(1200px 900px at 50% 100%, rgba(255,255,255,.04), transparent 60%);
     }
-    .hero h1{font-size:3rem;color:#fff;margin-bottom:15px;text-shadow:0 0 20px rgba(0,0,0,0.7);}
-    .hero p{max-width:700px;font-size:1.2rem;margin-bottom:25px;color:#e0e0e0;}
-    .cta-btn{
-      padding:15px 30px;
-      background:#FFD700;
-      color:#000;
-      border-radius:50px;
-      font-weight:bold;
-      transition:.3s;
-    }
-    .cta-btn:hover{background:#fff;color:#000;transform:scale(1.05);}
+
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin-inline:auto; padding:0 24px}
+
+    /* Botões */
+    .btn{display:inline-block; padding:16px 26px; border-radius:999px; background:linear-gradient(180deg,var(--gold),#a78857); color:#0a0a0a; font-weight:800; letter-spacing:.3px; box-shadow:var(--shadow); transition:transform .2s ease, filter .25s ease}
+    .btn:hover{transform:translateY(-2px); filter:saturate(1.08)}
+    .btn.secondary{background:transparent; color:var(--ink); border:1px solid var(--gold)}
+
+    /* HERO */
+    header.hero{position:relative; z-index:1; overflow:hidden}
+    .hero-bg{position:absolute; inset:0; background:url('https://i.ibb.co/7JWTchDY/freepik-ezequiel2-highquality-professional-photo-of-an-exc-44741.png') center top/cover no-repeat; transform:scale(1.04); will-change:transform}
+    .hero-overlay{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.65) 60%, rgba(0,0,0,.8));}
+    .hero-inner{position:relative; min-height:86vh; display:grid; place-items:center; text-align:center; padding:80px 0}
+    .hero .badge{display:inline-flex; gap:8px; align-items:center; font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--gold)}
+    h1{font-family:"Noto Serif Display", serif; font-weight:700; font-size:clamp(36px, 4.6vw, 66px); line-height:1.08; margin:12px 0}
+    .lead{color:#eee; font-size:clamp(16px,1.8vw,20px); max-width:860px; margin-inline:auto}
+    .cta-row{display:flex; gap:14px; margin-top:26px; flex-wrap:wrap; justify-content:center}
 
     /* Sections */
-    section{padding:80px 20px;max-width:1200px;margin:auto;}
-    h2{font-size:2rem;margin-bottom:20px;text-align:center;}
-    .flex{display:flex;flex-wrap:wrap;align-items:center;gap:40px;justify-content:center;}
-    .flex img{max-width:450px;width:100%;border-radius:15px;box-shadow:0 0 30px rgba(255,215,0,0.2);}
-    .flex div{flex:1;min-width:280px;}
+    section{position:relative; z-index:1; padding:84px 0}
+    .section-kicker{color:var(--gold); letter-spacing:.28em; text-transform:uppercase; font-size:12px}
+    .section-title{font-family:"Noto Serif Display", serif; font-size:clamp(28px,3.6vw,44px); margin:6px 0 12px}
 
-    /* Animations */
-    .reveal{opacity:0;transform:translateY(40px);transition:all .8s ease;}
-    .reveal.active{opacity:1;transform:translateY(0);}
+    .split{display:grid; grid-template-columns:1.05fr .95fr; gap:42px; align-items:center}
+    .portrait{border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); background:var(--card); aspect-ratio:4/5}
+    .portrait img{width:100%; height:100%; object-fit:cover; object-position:center 30%}
+    .copy p{color:var(--muted); margin:0 0 14px}
+
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+    .card{background:var(--card); border:1px solid rgba(185,153,104,.2); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow)}
+    .card h3{font-family:"GFS Didot", serif; letter-spacing:.4px; margin:0 0 10px; font-size:22px; color:var(--ink)}
+    .card p{margin:0; color:#dedede}
+
+    .features .item{display:flex; gap:16px; padding:18px 0; border-bottom:1px solid rgba(185,153,104,.18)}
+    .features svg{width:22px; height:22px; color:var(--gold)}
+
+    .cta-banner{background:linear-gradient(180deg, rgba(185,153,104,.12), rgba(185,153,104,0)); border:1px solid rgba(185,153,104,.25); border-radius:var(--radius); padding:36px; text-align:center}
 
     /* Footer */
-    footer{background:#000;text-align:center;padding:40px 20px;font-size:.9rem;color:#888;}
+    footer{padding:70px 0 90px; color:#bdbdbd}
+    .footer-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center}
+    .footer-img{width:100%; aspect-ratio:16/10; height:auto; object-fit:cover; border-radius:var(--radius); box-shadow:var(--shadow)}
 
-    @media(max-width:768px){
-      .hero h1{font-size:2rem;}
-      .hero p{font-size:1rem;}
-      .flex{flex-direction:column;}
+    /* micro-interactions */
+    .gold-hr{height:1px; border:0; background:linear-gradient(90deg, transparent, rgba(185,153,104,.75), transparent)}
+    .reveal{opacity:0; transform:translateY(22px)}
+    @keyframes reveal{to{opacity:1; transform:none}}
+    .reveal.in{animation:reveal .8s ease forwards}
+
+    /* Responsive */
+    @media (max-width: 1200px){
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .hero-inner{min-height:78vh}
+      .hero-bg{background-position:center 10%}
+    }
+    @media (max-width: 960px){
+      .split{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .hero-inner{min-height:72vh; padding:56px 0}
+      .hero-bg{background-position:center 15%}
+      footer .footer-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 768px){
+      .hero-inner{min-height:84vh; padding:68px 0}
+      footer .footer-grid{grid-template-columns:1fr}
     }
   </style>
 </head>
 <body>
 
-  <section class="hero">
-    <h1 class="reveal">Solução de Tráfego Estratégico</h1>
-    <p class="reveal">Gestão de tráfego para empresas com faturamento acima de 100k mensais. Estratégias validadas que trazem ROI 3x ou mais.</p>
-    <a href="https://form.respondi.app/bO0IOklu" target="_blank" class="cta-btn reveal">QUERO TRÁFEGO ESTRATÉGICO</a>
-  </section>
-
-  <section class="reveal">
-    <h2>Acima de Gestores, Somos Estrategistas</h2>
-    <div class="flex">
-      <img src="https://i.ibb.co/VWg1DjCf/freepik-ezequiel2-a-highend-blackandwhite-editorial-portra-40340.png" alt="Ezequiel Portrait">
+  <!-- HERO -->
+  <header class="hero" id="topo">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="container hero-inner">
       <div>
-        <p>Eu e minha equipe mergulhamos nos detalhes de cada projeto. Não subimos campanhas sem antes entender histórico, números e contexto.</p>
-        <p>Seja e-commerce, infoproduto ou mentoria, aplicamos análise estratégica para garantir que cada centavo investido traga retorno.</p>
-        <a href="https://form.respondi.app/bO0IOklu" target="_blank" class="cta-btn">AGENDAR CONSULTORIA</a>
+        <div class="badge">ELEVEN • PERFORMANCE MARKETING</div>
+        <hr class="gold-hr">
+        <h1>Não gerenciamos campanhas.<br> <span style="color:var(--gold)">Escalamos empresas</span>.</h1>
+        <p class="lead">Estratégias de tráfego pago para negócios que já faturam alto — e precisam transformar investimento em <strong>previsibilidade</strong>, <strong>autoridade</strong> e <strong>crescimento real</strong>.</p>
+        <div class="cta-row">
+          <a href="https://form.respondi.app/bO0IOklu" target="_blank" rel="noopener" class="btn">QUERO TRÁFEGO ESTRATÉGICO</a>
+          <a href="#sobre" class="btn secondary">Como fazemos</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SOBRE / PROPÓSITO -->
+  <section id="sobre" class="reveal">
+    <div class="container split">
+      <div class="portrait">
+        <img src="https://i.ibb.co/VWg1DjCf/freepik-ezequiel2-a-highend-blackandwhite-editorial-portra-40340.png" alt="Fundador da ELEVEN em retrato editorial P&B" loading="lazy">
+      </div>
+      <div class="copy">
+        <div class="section-kicker">sobre a eleven</div>
+        <h2 class="section-title">Acima de gestores, <span style="color:var(--gold)">somos estrategistas</span>.</h2>
+        <p>A ELEVEN nasceu para atender um perfil específico de cliente: <strong>empresários que não podem se dar ao luxo de desperdiçar dinheiro</strong> em anúncios sem retorno. Nosso trabalho começa muito antes do botão "promover".</p>
+        <p>Não vendemos cliques. Vendemos <strong>estratégia aplicada</strong>. Cada projeto passa por uma análise minuciosa: números, histórico, concorrência e o contexto do seu mercado. Só depois desse raio‑X traçamos um plano com <strong>projeção de ROI</strong> e metas de crescimento.</p>
+        <p>Nosso papel não é apenas trazer leads. É garantir que <strong>cada real investido seja multiplicado</strong> em receita — com <em>posicionamento</em>, criativos de alto padrão e operação de performance diária.</p>
+        <div class="cta-row"><a href="https://form.respondi.app/bO0IOklu" target="_blank" class="btn">Agendar consultoria estratégica</a></div>
       </div>
     </div>
   </section>
 
-  <section class="reveal">
-    <h2>Nosso Método</h2>
-    <div class="flex">
-      <div>
-        <p><strong>Investigação:</strong> análise do histórico para identificar oportunidades e pontos de melhoria.</p>
-        <p><strong>Persona & Produto:</strong> entendemos seu cliente e sua oferta para criar a estratégia mais eficiente.</p>
-        <p><strong>Criação:</strong> campanhas baseadas em dados, nunca em achismos.</p>
+  <!-- MÉTODO -->
+  <section id="metodo" class="reveal">
+    <div class="container">
+      <div class="section-kicker">nosso método</div>
+      <h2 class="section-title">Processo validado em <span style="color:var(--gold)">+100 projetos</span></h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Investigação estratégica</h3>
+          <p>Coletamos dados do histórico, mapeamos gargalos e identificamos oportunidades ocultas. <em>Nada de achismos</em>.</p>
+        </div>
+        <div class="card">
+          <h3>Persona & Produto</h3>
+          <p>Imersão no seu cliente ideal e na força da sua oferta. Sem esse encaixe, qualquer anúncio é só desperdício.</p>
+        </div>
+        <div class="card">
+          <h3>Criação baseada em dados</h3>
+          <p>Campanhas desenhadas com hipóteses, testes controlados e otimização contínua até a escala.</p>
+        </div>
       </div>
     </div>
-    <div style="text-align:center;margin-top:30px;">
-      <a href="https://form.respondi.app/bO0IOklu" target="_blank" class="cta-btn">QUERO TRÁFEGO ESTRATÉGICO</a>
+  </section>
+
+  <!-- BENEFÍCIOS / OPERAÇÃO -->
+  <section class="features reveal">
+    <div class="container">
+      <div class="section-kicker">o que você recebe</div>
+      <h2 class="section-title">Operação completa, <span style="color:var(--gold)">transparência total</span></h2>
+
+      <div class="card">
+        <div class="item">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h18v2H3V3zm2 4h14v2H5V7zm-2 4h18v2H3v-2zm2 4h14v2H5v-2zm-2 4h18v2H3v-2z"/></svg>
+          <div><strong>Plano de projeção</strong><div style="color: var(--muted)">Investimento x retorno esperado por etapa do funil.</div></div>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 13h2v8H3v-8zm4-4h2v12H7V9zm4-6h2v18h-2V3zm4 10h2v8h-2v-8zm4-6h2v14h-2V7z"/></svg>
+          <div><strong>Dashboards automáticos</strong><div style="color: var(--muted)">Acompanhe tudo em tempo real, sem abrir o gerenciador.</div></div>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+          <div><strong>Otimizações diárias</strong><div style="color: var(--muted)">Ajustes constantes para extrair o máximo de ROI.</div></div>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4S14.21 4 12 4 8 5.79 8 8s1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          <div><strong>Reuniões mensais</strong><div style="color: var(--muted)">Metas, oportunidades e próximos passos com o time.</div></div>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4a8 8 0 100 16 8 8 0 000-16zm1 11h-2v-2h2v2zm0-4h-2V7h2v4z"/></svg>
+          <div><strong>Suporte no WhatsApp</strong><div style="color: var(--muted)">Seg–Sex em horário comercial para o que precisar.</div></div>
+        </div>
+        <div class="item" style="border-bottom:0">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18v2H3V5zm0 6h18v2H3v-2zm0 6h18v2H3v-2z"/></svg>
+          <div><strong>Central do cliente</strong><div style="color: var(--muted)">Portal com estratégias, documentos e relatórios.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROVA / TOM -->
+  <section class="reveal">
+    <div class="container split">
+      <div class="copy">
+        <div class="section-kicker">posicionamento</div>
+        <h2 class="section-title">Para quem <span style="color:var(--gold)">não pode errar</span></h2>
+        <p>Trabalhamos com empresários que entendem o valor do tempo e da previsibilidade. Se sua empresa já fatura alto, sabe que a diferença entre manter e escalar está em ter um time que <strong>pensa junto com você</strong>.</p>
+        <p>Não importa se seu negócio é local, e‑commerce, mentoria ou infoproduto: o que entregamos é <strong>consistência, clareza e escala</strong> — com operação premium, comunicação direta e responsabilidade sobre o resultado.</p>
+      </div>
+      <div class="card" style="min-height:320px; display:grid; place-items:center; text-align:center; background:radial-gradient(600px 300px at 20% 10%, rgba(212,175,55,.18), transparent 60%), linear-gradient(180deg, rgba(185,153,104,.12), rgba(185,153,104,0));">
+        <div>
+          <div class="section-kicker">padrão eleven</div>
+          <h3 style="font-family:'Noto Serif Display',serif; margin:8px 0 6px; color:var(--gold)">Luxo é sobre detalhes</h3>
+          <p style="color: var(--muted)">Layout minimalista, copy precisa e operação focada em performance — sem poluição visual e com leitura impecável em qualquer tela.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="reveal">
+    <div class="container">
+      <div class="cta-banner">
+        <h2 class="section-title" style="margin:0 0 10px">Sua empresa está pronta para escalar com <span style="color:var(--gold)">tráfego pago</span>?</h2>
+        <p style="color:var(--muted); margin:0 0 18px">A agenda de novos projetos é limitada. Assim que atingirmos a capacidade máxima, <strong>pausaremos novas entradas sem aviso prévio</strong>.</p>
+        <a href="https://form.respondi.app/bO0IOklu" target="_blank" class="btn">QUERO TRÁFEGO ESTRATÉGICO</a>
+      </div>
     </div>
   </section>
 
   <footer>
-    © 2025 Eleven. Todos os direitos reservados.
+    <div class="container" style="text-align:center">
+      <div class="section-kicker">eleven • performance marketing</div>
+      <h3 class="section-title" style="margin-top:6px">Pronto para seu próximo nível?</h3>
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn" href="https://form.respondi.app/bO0IOklu" target="_blank" rel="noopener">Quero tráfego estratégico</a>
+      </div>
+      <p style="color:#bdbdbd; margin-top:24px">© 2025 Eleven. Todos os direitos reservados.</p>
+    </div>
   </footer>
 
   <script>
-    const reveals = document.querySelectorAll('.reveal');
-    const revealOnScroll = () => {
-      for (let i=0;i<reveals.length;i++){
-        let windowHeight = window.innerHeight;
-        let elementTop = reveals[i].getBoundingClientRect().top;
-        if (elementTop < windowHeight - 50){
-          reveals[i].classList.add("active");
-        }
-      }
-    };
-    window.addEventListener("scroll", revealOnScroll);
-    revealOnScroll();
-  </script>
+    // Parallax discreto do herói
+    const bg = document.querySelector('.hero-bg');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY * 0.12;
+      bg.style.transform = `translateY(${y}px) scale(1.06)`;
+    });
 
+    // Revela blocos ao rolar
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
 </body>
 </html>
