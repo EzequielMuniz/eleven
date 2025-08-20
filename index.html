@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eleven - Tráfego Estratégico</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Helvetica Neue',Arial,sans-serif;}
+    body{background:#0a0a0a;color:#fff;line-height:1.6;overflow-x:hidden;}
+    a{text-decoration:none;color:inherit;}
+
+    /* Hero */
+    .hero{
+      position:relative;
+      height:100vh;
+      background:url('https://i.ibb.co/7JWTchDY/freepik-ezequiel2-highquality-professional-photo-of-an-exc-44741.png') no-repeat center/cover;
+      background-attachment:fixed;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+    .hero h1{font-size:3rem;color:#fff;margin-bottom:15px;text-shadow:0 0 20px rgba(0,0,0,0.7);}
+    .hero p{max-width:700px;font-size:1.2rem;margin-bottom:25px;color:#e0e0e0;}
+    .cta-btn{
+      padding:15px 30px;
+      background:#FFD700;
+      color:#000;
+      border-radius:50px;
+      font-weight:bold;
+      transition:.3s;
+    }
+    .cta-btn:hover{background:#fff;color:#000;transform:scale(1.05);}
+
+    /* Sections */
+    section{padding:80px 20px;max-width:1200px;margin:auto;}
+    h2{font-size:2rem;margin-bottom:20px;text-align:center;}
+    .flex{display:flex;flex-wrap:wrap;align-items:center;gap:40px;justify-content:center;}
+    .flex img{max-width:450px;width:100%;border-radius:15px;box-shadow:0 0 30px rgba(255,215,0,0.2);}
+    .flex div{flex:1;min-width:280px;}
+
+    /* Animations */
+    .reveal{opacity:0;transform:translateY(40px);transition:all .8s ease;}
+    .reveal.active{opacity:1;transform:translateY(0);}
+
+    /* Footer */
+    footer{background:#000;text-align:center;padding:40px 20px;font-size:.9rem;color:#888;}
+
+    @media(max-width:768px){
+      .hero h1{font-size:2rem;}
+      .hero p{font-size:1rem;}
+      .flex{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <h1 class="reveal">Solução de Tráfego Estratégico</h1>
+    <p class="reveal">Gestão de tráfego para empresas com faturamento acima de 100k mensais. Estratégias validadas que trazem ROI 3x ou mais.</p>
+    <a href="https://form.respondi.app/bO0IOklu" target="_blank" class="cta-btn reveal">QUERO TRÁFEGO ESTRATÉGICO</a>
+  </section>
+
+  <section class="reveal">
+    <h2>Acima de Gestores, Somos Estrategistas</h2>
+    <div class="flex">
+      <img src="https://i.ibb.co/VWg1DjCf/freepik-ezequiel2-a-highend-blackandwhite-editorial-portra-40340.png" alt="Ezequiel Portrait">
+      <div>
+        <p>Eu e minha equipe mergulhamos nos detalhes de cada projeto. Não subimos campanhas sem antes entender histórico, números e contexto.</p>
+        <p>Seja e-commerce, infoproduto ou mentoria, aplicamos análise estratégica para garantir que cada centavo investido traga retorno.</p>
+        <a href="https://form.respondi.app/bO0IOklu" target="_blank" class="cta-btn">AGENDAR CONSULTORIA</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <h2>Nosso Método</h2>
+    <div class="flex">
+      <div>
+        <p><strong>Investigação:</strong> análise do histórico para identificar oportunidades e pontos de melhoria.</p>
+        <p><strong>Persona & Produto:</strong> entendemos seu cliente e sua oferta para criar a estratégia mais eficiente.</p>
+        <p><strong>Criação:</strong> campanhas baseadas em dados, nunca em achismos.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:30px;">
+      <a href="https://form.respondi.app/bO0IOklu" target="_blank" class="cta-btn">QUERO TRÁFEGO ESTRATÉGICO</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Eleven. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+      for (let i=0;i<reveals.length;i++){
+        let windowHeight = window.innerHeight;
+        let elementTop = reveals[i].getBoundingClientRect().top;
+        if (elementTop < windowHeight - 50){
+          reveals[i].classList.add("active");
+        }
+      }
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+  </script>
+
+</body>
+</html>
